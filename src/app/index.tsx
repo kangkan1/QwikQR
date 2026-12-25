@@ -1,98 +1,70 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+const actions = [
+  { title: 'Scan QR / Barcode', detail: 'Read a code with your camera', icon: '⌗', primary: true },
+  { title: 'Create QR Code', detail: 'Make a code to share', icon: '▦' },
+  { title: 'Generate Barcode', detail: 'Create a product barcode', icon: '▥' },
+  { title: 'Scan from Gallery', detail: 'Decode a saved image', icon: '▧' },
+];
 
 export default function HomeScreen() {
+  const theme = useTheme();
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
+    <ThemedView style={styles.screen}>
+      <SafeAreaView style={styles.safe} edges={['top']}>
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          <View style={styles.header}>
+            <View>
+              <ThemedText style={styles.brand}>QwikQR</ThemedText>
+              <ThemedText themeColor="textSecondary" style={styles.tagline}>Scan. Create. Share.</ThemedText>
+            </View>
+            <View style={[styles.mark, { backgroundColor: theme.backgroundElement }]}><ThemedText style={styles.markText}>⌗</ThemedText></View>
+          </View>
+          <View style={styles.intro}>
+            <ThemedText type="title" style={styles.heading}>What would you like to do?</ThemedText>
+            <ThemedText themeColor="textSecondary">Your quick tools for QR codes and barcodes.</ThemedText>
+          </View>
+          <View style={styles.actions}>
+            {actions.map((action) => (
+              <Link key={action.title} href="/explore" asChild>
+                <View style={[styles.card, { backgroundColor: theme.backgroundElement }, action.primary && styles.primaryCard]}>
+                  <View style={[styles.icon, action.primary && styles.primaryIcon]}><ThemedText style={[styles.iconText, action.primary && styles.primaryIconText]}>{action.icon}</ThemedText></View>
+                  <View style={styles.cardCopy}>
+                    <ThemedText style={[styles.cardTitle, action.primary && styles.primaryText]}>{action.title}</ThemedText>
+                    <ThemedText style={[styles.cardDetail, action.primary && styles.primaryDetail]}>{action.detail}</ThemedText>
+                  </View>
+                  <ThemedText style={[styles.arrow, action.primary && styles.primaryText]}>›</ThemedText>
+                </View>
+              </Link>
+            ))}
+          </View>
+          <View style={styles.sectionHeader}>
+            <ThemedText type="subtitle">Your library</ThemedText>
+          </View>
+          <View style={styles.library}>
+            <Link href="/explore" asChild><View style={styles.libraryItem}><ThemedText style={styles.libraryIcon}>◷</ThemedText><ThemedText style={styles.libraryLabel}>Scan history</ThemedText><ThemedText themeColor="textSecondary">›</ThemedText></View></Link>
+            <View style={[styles.separator, { backgroundColor: theme.backgroundSelected }]} />
+            <Link href="/explore" asChild><View style={styles.libraryItem}><ThemedText style={styles.libraryIcon}>☆</ThemedText><ThemedText style={styles.libraryLabel}>Favourites</ThemedText><ThemedText themeColor="textSecondary">›</ThemedText></View></Link>
+          </View>
+          <ThemedText themeColor="textSecondary" style={styles.footer}>Private by design · Your codes stay on this device</ThemedText>
+        </ScrollView>
       </SafeAreaView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  screen: { flex: 1 }, safe: { flex: 1 }, content: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 30, gap: 26 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, brand: { fontSize: 25, fontWeight: '800', letterSpacing: -0.8 }, tagline: { fontSize: 13, marginTop: 2 },
+  mark: { width: 46, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center' }, markText: { fontSize: 28, fontWeight: '700' },
+  intro: { gap: 7 }, heading: { fontSize: 26, lineHeight: 32, letterSpacing: -0.6 }, actions: { gap: 12 },
+  card: { minHeight: 86, borderRadius: 20, padding: 15, flexDirection: 'row', alignItems: 'center', gap: 14 }, primaryCard: { backgroundColor: '#1769E0' }, icon: { width: 48, height: 48, borderRadius: 15, backgroundColor: 'rgba(23,105,224,0.10)', alignItems: 'center', justifyContent: 'center' }, primaryIcon: { backgroundColor: 'rgba(255,255,255,0.18)' }, iconText: { fontSize: 25, color: '#1769E0' }, primaryIconText: { color: '#FFFFFF' },
+  cardCopy: { flex: 1, gap: 3 }, cardTitle: { fontSize: 16, fontWeight: '700' }, cardDetail: { fontSize: 13, color: '#707782' }, primaryText: { color: '#FFFFFF' }, primaryDetail: { color: 'rgba(255,255,255,0.78)' }, arrow: { fontSize: 26, color: '#828894' },
+  sectionHeader: { marginBottom: -14 }, library: { borderRadius: 18, overflow: 'hidden' }, libraryItem: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 15 }, libraryIcon: { fontSize: 20, width: 25, textAlign: 'center' }, libraryLabel: { flex: 1, fontSize: 15, fontWeight: '600' }, separator: { height: StyleSheet.hairlineWidth, marginLeft: 53 }, footer: { textAlign: 'center', fontSize: 12, marginTop: -8 },
 });

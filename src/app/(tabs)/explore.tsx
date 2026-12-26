@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { Link } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -38,6 +39,14 @@ export default function TabTwoScreen() {
       contentInset={insets}
       contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
       <ThemedView style={styles.container}>
+        <Link href="/" asChild>
+          <Pressable accessibilityRole="button" accessibilityLabel="Back to home" style={styles.homeLink}>
+            <ThemedView type="backgroundElement" style={styles.homeButton}>
+              <ThemedText style={styles.homeArrow}>‹</ThemedText>
+              <ThemedText type="smallBold">Home</ThemedText>
+            </ThemedView>
+          </Pressable>
+        </Link>
         <ThemedView style={styles.titleContainer}>
           <ThemedText type="subtitle">Explore</ThemedText>
           <ThemedText style={styles.centerText} themeColor="textSecondary">
@@ -132,8 +141,11 @@ const styles = StyleSheet.create({
   contentContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
+    width: '100%',
+    paddingHorizontal: Spacing.two,
   },
   container: {
+    width: '100%',
     maxWidth: MaxContentWidth,
     flexGrow: 1,
   },
@@ -145,6 +157,24 @@ const styles = StyleSheet.create({
   },
   centerText: {
     textAlign: 'center',
+  },
+  homeLink: {
+    alignSelf: 'flex-start',
+    marginLeft: Spacing.four,
+    marginTop: Spacing.two,
+    borderRadius: Spacing.five,
+  },
+  homeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.five,
+  },
+  homeArrow: {
+    fontSize: 25,
+    lineHeight: 25,
   },
   pressed: {
     opacity: 0.7,

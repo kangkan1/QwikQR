@@ -1,56 +1,54 @@
-# Welcome to your Expo app 👋
+# QwikQR
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+QwikQR is an Expo and React Native app for scanning, creating, and sharing QR codes and barcodes.
 
-## Get started
+## Run on an Android emulator
 
-1. Install dependencies
+You need Android Studio with an Android Virtual Device (AVD) created, plus Node.js dependencies installed.
+
+1. From the project directory, start the emulator in a terminal. This project has an AVD named `Medium_Phone`:
+
+   ```bash
+   "$HOME/Library/Android/sdk/emulator/emulator" -avd Medium_Phone
+   ```
+
+   If your AVD has a different name, list available devices with:
+
+   ```bash
+   "$HOME/Library/Android/sdk/emulator/emulator" -list-avds
+   ```
+
+2. Wait for Android to finish booting. In a second terminal, go to the project directory and start Expo:
 
    ```bash
    npm install
+   npm run android
    ```
 
-2. Start the app
+Expo starts the development server and opens QwikQR in the running emulator. Keep the Expo terminal open while using the app. If Android SDK tools are installed in a different location, replace the path in the emulator command with your SDK location.
 
-   ```bash
-   npx expo start
-   ```
+## Run with Expo Go
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Install Expo Go on your Android phone or iPhone, then start the development server from the project directory:
 
 ```bash
-npm run reset-project
+npm start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code shown in the terminal using Expo Go. Keep the phone and computer on the same Wi-Fi network. If local network discovery is unavailable, start Expo in tunnel mode:
 
-### Other setup steps
+```bash
+npx expo start --tunnel
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+This opens the current QwikQR app in Expo Go. The camera scanner feature is planned for Phase 2 and is not available yet.
 
-## Learn more
+## Project structure
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `src/app/` contains Expo Router route entry points and the root layout.
+- `src/screens/` contains screen UI.
+- `src/components/` contains reusable UI components.
+- `src/constants/` and `src/hooks/` contain shared theme values and hooks.
+- `assets/` contains app icons and other static images.
+- `app.json` contains Expo configuration.
+- `tsconfig.json` contains TypeScript configuration.
